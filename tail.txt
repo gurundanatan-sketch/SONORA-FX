@@ -1,0 +1,150 @@
+> Task :app:stripReleaseDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libdatastore_shared_counter.so.
+
+> Task :core:data:packageReleaseResources
+> Task :core:data:parseReleaseLocalResources FROM-CACHE
+> Task :app:extractReleaseNativeSymbolTables
+> Task :core:data:generateReleaseRFile FROM-CACHE
+> Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
+> Task :core:data:javaPreCompileRelease FROM-CACHE
+> Task :core:download:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:download:generateReleaseResValues FROM-CACHE
+> Task :core:download:generateReleaseResources FROM-CACHE
+> Task :core:download:packageReleaseResources
+> Task :core:download:parseReleaseLocalResources FROM-CACHE
+> Task :core:download:generateReleaseRFile FROM-CACHE
+> Task :core:download:javaPreCompileRelease FROM-CACHE
+> Task :core:player:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:player:generateReleaseResValues FROM-CACHE
+> Task :core:player:generateReleaseResources FROM-CACHE
+> Task :core:player:packageReleaseResources
+> Task :core:player:parseReleaseLocalResources FROM-CACHE
+> Task :core:player:generateReleaseRFile FROM-CACHE
+> Task :core:player:javaPreCompileRelease FROM-CACHE
+> Task :core:design:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:design:generateReleaseResValues FROM-CACHE
+> Task :core:design:generateReleaseResources FROM-CACHE
+> Task :core:design:packageReleaseResources
+> Task :core:design:parseReleaseLocalResources FROM-CACHE
+> Task :core:design:generateReleaseRFile FROM-CACHE
+> Task :core:design:javaPreCompileRelease FROM-CACHE
+> Task :app:checkReleaseDuplicateClasses
+> Task :app:buildKotlinToolingMetadata
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:generateReleaseBuildConfig
+> Task :core:data:writeReleaseAarMetadata
+> Task :core:design:writeReleaseAarMetadata
+> Task :core:download:writeReleaseAarMetadata
+> Task :core:player:writeReleaseAarMetadata
+> Task :app:checkReleaseAarMetadata
+> Task :app:generateReleaseResValues FROM-CACHE
+> Task :app:mapReleaseSourceSetPaths
+> Task :app:generateReleaseResources
+> Task :app:mergeReleaseResources
+> Task :app:packageReleaseResources
+> Task :app:parseReleaseLocalResources FROM-CACHE
+> Task :app:createReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksRelease FROM-CACHE
+> Task :core:data:extractDeepLinksRelease FROM-CACHE
+> Task :core:data:processReleaseManifest FROM-CACHE
+> Task :core:design:extractDeepLinksRelease FROM-CACHE
+> Task :core:design:processReleaseManifest FROM-CACHE
+> Task :core:download:extractDeepLinksRelease FROM-CACHE
+> Task :core:download:processReleaseManifest FROM-CACHE
+> Task :core:player:extractDeepLinksRelease FROM-CACHE
+> Task :core:player:processReleaseManifest FROM-CACHE
+> Task :app:processReleaseMainManifest
+> Task :app:processReleaseManifest
+> Task :app:processReleaseManifestForPackage
+> Task :core:data:compileReleaseLibraryResources
+> Task :core:design:compileReleaseLibraryResources FROM-CACHE
+> Task :core:download:compileReleaseLibraryResources FROM-CACHE
+> Task :core:player:compileReleaseLibraryResources FROM-CACHE
+> Task :app:processReleaseResources
+> Task :app:javaPreCompileRelease FROM-CACHE
+> Task :app:desugarReleaseFileDependencies
+> Task :app:mergeReleaseStartupProfile
+> Task :core:data:kspReleaseKotlin
+> Task :core:player:compileReleaseKotlin
+> Task :core:design:compileReleaseKotlin
+> Task :app:mergeExtDexRelease
+> Task :core:player:compileReleaseJavaWithJavac NO-SOURCE
+> Task :core:design:compileReleaseJavaWithJavac NO-SOURCE
+> Task :core:player:bundleLibRuntimeToDirRelease
+> Task :core:design:bundleLibRuntimeToDirRelease
+> Task :core:design:bundleLibCompileToJarRelease
+> Task :core:player:bundleLibCompileToJarRelease
+> Task :core:data:prepareReleaseArtProfile
+> Task :core:design:prepareReleaseArtProfile
+> Task :core:download:prepareReleaseArtProfile
+> Task :core:player:prepareReleaseArtProfile
+> Task :app:mergeReleaseArtProfile
+> Task :core:player:bundleLibRuntimeToJarRelease
+> Task :core:design:bundleLibRuntimeToJarRelease
+> Task :app:mergeReleaseShaders
+> Task :app:compileReleaseShaders NO-SOURCE
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :core:data:mergeReleaseShaders
+> Task :core:data:compileReleaseShaders NO-SOURCE
+> Task :core:data:generateReleaseAssets UP-TO-DATE
+> Task :core:data:packageReleaseAssets
+> Task :core:design:mergeReleaseShaders
+> Task :core:design:compileReleaseShaders NO-SOURCE
+> Task :core:design:generateReleaseAssets UP-TO-DATE
+> Task :core:design:packageReleaseAssets
+> Task :core:download:mergeReleaseShaders
+> Task :core:download:compileReleaseShaders NO-SOURCE
+> Task :core:download:generateReleaseAssets UP-TO-DATE
+> Task :core:download:packageReleaseAssets
+> Task :core:player:mergeReleaseShaders
+> Task :core:player:compileReleaseShaders NO-SOURCE
+> Task :core:player:generateReleaseAssets UP-TO-DATE
+> Task :core:player:packageReleaseAssets
+> Task :app:mergeReleaseAssets
+> Task :app:extractReleaseVersionControlInfo
+> Task :core:design:processReleaseJavaRes
+> Task :core:player:processReleaseJavaRes
+> Task :app:compressReleaseAssets
+> Task :app:collectReleaseDependencies
+> Task :app:sdkReleaseDependencyData
+> Task :app:optimizeReleaseResources
+> Task :app:validateSigningRelease
+> Task :app:writeReleaseAppMetadata
+> Task :app:writeReleaseSigningConfigVersions
+> Task :app:processApplicationManifestReleaseForBundle
+> Task :app:configureReleaseDependencies
+> Task :app:parseReleaseIntegrityConfig
+> Task :app:bundleReleaseResources
+> Task :core:data:compileReleaseKotlin
+> Task :core:data:compileReleaseJavaWithJavac
+> Task :core:data:bundleLibCompileToJarRelease
+> Task :core:data:bundleLibRuntimeToJarRelease
+> Task :core:data:bundleLibRuntimeToDirRelease
+> Task :core:data:processReleaseJavaRes
+> Task :core:download:compileReleaseKotlin
+> Task :core:download:compileReleaseJavaWithJavac NO-SOURCE
+> Task :core:download:bundleLibCompileToJarRelease
+> Task :core:download:bundleLibRuntimeToDirRelease
+> Task :core:download:bundleLibRuntimeToJarRelease
+> Task :core:download:processReleaseJavaRes
+> Task :app:compileReleaseKotlin
+> Task :app:compileReleaseJavaWithJavac
+> Task :app:dexBuilderRelease
+> Task :app:mergeReleaseGlobalSynthetics
+> Task :app:processReleaseJavaRes
+> Task :app:mergeReleaseJavaResource
+> Task :app:mergeDexRelease
+> Task :app:buildReleasePreBundle
+> Task :app:compileReleaseArtProfile
+> Task :app:packageReleaseBundle
+> Task :app:packageRelease
+> Task :app:createReleaseApkListingFileRedirect
+> Task :app:assembleRelease
+> Task :app:signReleaseBundle
+> Task :app:produceReleaseBundleIdeListingFile
+> Task :app:createReleaseBundleListingFileRedirect
+> Task :app:bundleRelease
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1798688482446.json
+
+BUILD SUCCESSFUL in 1m 15s
+136 actionable tasks: 102 executed, 34 from cache
