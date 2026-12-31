@@ -1,0 +1,17 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      // Pengguna tidak boleh menaikkan peran atau paketnya sendiri.
+      allow create: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.role == 'user' && request.resource.data.plan == 'free';
+      allow update: if request.auth != null && request.auth.uid == uid
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role', 'plan', 'status']);
+      match /private/{doc} {
+        allow read, write: if request.auth != null && request.auth.uid == uid;
+      }
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}

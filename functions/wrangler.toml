@@ -1,0 +1,18 @@
+name = "sonora-fx-api"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+
+[observability]
+enabled = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "sonora-fx"
+database_id = "b03ed64d-eeda-4cca-a100-dd1e48a96e6c"
+
+# Setelah R2 diaktifkan di dashboard, buka komentar ini:
+# [[r2_buckets]]
+# binding = "AUDIO"
+# bucket_name = "sonora-fx-audio"
+#
+# Secret: ADMIN_KEY. Vars opsional: FIREBASE_API_KEY, FIREBASE_PROJECT_ID

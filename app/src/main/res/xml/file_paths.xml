@@ -1,0 +1,4 @@
+<paths>
+    <files-path name="sounds" path="sounds/" />
+    <external-files-path name="updates" path="updates/" />
+</paths>

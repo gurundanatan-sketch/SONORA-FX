@@ -1,0 +1,95 @@
+name: Build SONORA FX
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    env:
+      BUILD_NUMBER: ${{ github.run_number }}
+      SONORA_SIGNING: ${{ secrets.SONORA_SIGNING }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Uji API
+        run: |
+          set -o pipefail
+          npm i --no-save --no-fund --no-audit miniflare@3 2>&1 | tail -3
+          node functions/test/api.test.mjs 2>&1 | tee -a build.log
+
+      - name: Siapkan tanda tangan pribadi
+        if: env.SONORA_SIGNING != ''
+        run: |
+          PASS="${SONORA_SIGNING%%:*}"
+          echo "::add-mask::$PASS"
+          echo "${SONORA_SIGNING#*:}" | tr -d '[:space:]' | base64 -d > "$RUNNER_TEMP/sonora.p12"
+          GOT=$(keytool -list -v -keystore "$RUNNER_TEMP/sonora.p12" -storepass "$PASS" | grep 'SHA256:' | head -1 | sed 's/.*SHA256: //' | tr -d ':')
+          WANT=$(tr -d '[:space:]' < docs/sidik-jari-tanda-tangan.txt)
+          if [ "$GOT" != "$WANT" ]; then echo "::error::Kunci tanda tangan tidak cocok. Pembaruan tidak akan bisa ditimpa."; exit 1; fi
+          echo "SIGNING_STORE_FILE=$RUNNER_TEMP/sonora.p12" >> "$GITHUB_ENV"
+          echo "SIGNING_PASSWORD=$PASS" >> "$GITHUB_ENV"
+
+      - name: Tes unit
+        run: |
+          set -o pipefail
+          ./gradlew :core:data:testDebugUnitTest --stacktrace 2>&1 | tee -a build.log
+
+      - name: Build APK dan AAB bertanda tangan
+        if: env.SONORA_SIGNING != ''
+        run: |
+          set -o pipefail
+          ./gradlew :app:assembleRelease :app:bundleRelease --stacktrace 2>&1 | tee -a build.log
+          cp app/build/outputs/apk/release/app-release.apk "sonora-fx-1.0.$BUILD_NUMBER.apk"
+          cp app/build/outputs/bundle/release/app-release.aab "sonora-fx-1.0.$BUILD_NUMBER.aab"
+
+      - name: Terbitkan versi terbaru
+        if: env.SONORA_SIGNING != '' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v1.0.$BUILD_NUMBER" "sonora-fx-1.0.$BUILD_NUMBER.apk" "sonora-fx-1.0.$BUILD_NUMBER.aab" \
+            --title "SONORA FX 1.0.$BUILD_NUMBER" --notes-file docs/CATATAN_RILIS.md --latest
+
+      - name: Build APK uji (tanpa kunci)
+        if: env.SONORA_SIGNING == ''
+        run: |
+          set -o pipefail
+          echo "::warning::Secret SONORA_SIGNING belum ada, jadi hanya APK uji yang dibuat."
+          ./gradlew :app:assembleDebug --stacktrace 2>&1 | tee -a build.log
+
+      - uses: actions/upload-artifact@v4
+        if: env.SONORA_SIGNING == ''
+        with:
+          name: sonora-fx-apk-uji
+          path: app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Simpan catatan build
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/log" && cd "$RUNNER_TEMP/log"
+          { echo "run=$BUILD_NUMBER status=${{ job.status }} commit=${{ github.sha }} signed=${{ env.SONORA_SIGNING != '' }}"; } > status.txt
+          grep -E "^e:|^w: .*error|error:|FAILED|What went wrong|AssertionError|Exception:|BUILD " "$GITHUB_WORKSPACE/build.log" | head -200 > errors.txt || true
+          tail -150 "$GITHUB_WORKSPACE/build.log" > tail.txt || true
+          git init -q && git add . && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm log
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:ci-logs

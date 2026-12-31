@@ -1,0 +1,14 @@
+.gradle/
+build/
+local.properties
+*.apk
+*.aab
+*.keystore
+*.jks
+*.p12
+*SIGNING*
+.env
+.dev.vars
+node_modules/
+__pycache__/
+point.md
