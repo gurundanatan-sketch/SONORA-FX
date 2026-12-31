@@ -2,6 +2,7 @@ package id.natarastudio.sonorafx.player
 
 import android.content.ComponentName
 import android.content.Context
+import android.net.Uri
 import androidx.core.content.ContextCompat
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
@@ -66,6 +67,7 @@ class PlayerController(context: Context) {
         } else {
             c.setMediaItem(
                 MediaItem.Builder().setMediaId(id).setUri(uri)
+                    .setRequestMetadata(MediaItem.RequestMetadata.Builder().setMediaUri(Uri.parse(uri)).build())
                     .setMediaMetadata(MediaMetadata.Builder().setTitle(title).setArtist("SONORA FX").build()).build(),
             )
             c.prepare()
